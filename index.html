@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup SFM Admin (OPC Master Data)</title>
+<meta name="claude:search" content="Click-through HTML mockup of the SFM admin configuration screens in an OPC Master Data hierarchy: Reporting Plant, Segment, Subsegment, Work Center and Machine, each with its edit dialog. A person clicks through the hierarchy tree, opens edit dialogs, saves sample values and sees the effect on an SFM board preview. Switches between English and Vietnamese labels. Looks like an enterprise admin web app with a tree on the left and detail panel on the right.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1ef,#121614);--panel:light-dark(#fff,#1b211e);--soft:light-dark(#f5f7f6,#222a26);--line:light-dark(#dde3e0,#313a35);
+--ink:light-dark(#18201c,#e6ece9);--mute:light-dark(#5b6762,#9fb0a8);--acc:light-dark(#00843d,#3fbf75);--acc2:light-dark(#e3f3e9,#1d3a2a);
+--warn:light-dark(#b45309,#f0a85a);--warnbg:light-dark(#fff4e5,#3a2a14);--bad:light-dark(#b42318,#ff8a80);--info:light-dark(#1d5fb8,#7fb0f5);--infobg:light-dark(#eaf2fd,#17263b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px}
+.logo svg{color:var(--acc)}
+.sp{flex:1}
+.clock{background:var(--acc);color:#fff;border-radius:20px;padding:2px 12px;font-weight:600;font-size:13px}
+.lang{display:flex;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.lang button{border:0;background:none;padding:6px 12px;min-height:34px;font-weight:600;font-size:13px}
+.lang button[aria-pressed=true]{background:var(--acc);color:#fff}
+.who{width:32px;height:32px;border-radius:50%;background:var(--acc2);display:grid;place-items:center;font-weight:700;color:var(--acc)}
+.shell{display:flex;min-height:calc(100vh - 53px)}
+nav.rail{width:60px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:6px}
+.rail button{width:44px;height:44px;border:0;border-radius:10px;background:none;display:grid;place-items:center;color:var(--mute)}
+.rail button[aria-current=true]{background:var(--acc2);color:var(--acc)}
+main{flex:1;padding:16px 20px 40px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:8px}
+h1{font-size:24px;margin:0;font-weight:600}
+.small{font-size:13px;color:var(--mute)}
+.tabs{display:flex;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px 10px 0 0}
+.tabs button{flex:1 0 auto;border:0;background:none;padding:12px 18px;font-size:13px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--acc);border-color:var(--acc)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-top:0}
+.flow b{font-size:13px;margin-right:4px}
+.flow button{border:1px solid var(--line);background:var(--soft);border-radius:20px;padding:6px 12px;font-size:13px;min-height:36px}
+.flow button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.flow .arr{color:var(--mute)}
+.flow .gt{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px}
+.work{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;align-items:flex-start}
+.tree{flex:1 1 300px;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+.detail{flex:999 1 520px;display:flex;flex-direction:column;gap:14px}
+.guide{flex:1 1 280px;max-width:380px;background:var(--infobg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.guide h3{margin:0 0 6px;font-size:15px;color:var(--info)}
+.guide ol,.guide ul{padding-left:20px;margin:6px 0}
+.guide li{margin:3px 0}
+.guide .chk{background:var(--panel);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:13px}
+.search{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--soft)}
+.search input{border:0;background:none;padding:9px 0;width:100%;font-size:16px}
+.node{display:flex;align-items:center;gap:6px;width:100%;border:1px solid transparent;background:var(--soft);border-radius:6px;padding:6px 8px;margin-top:4px;text-align:left;min-height:38px}
+.node:hover{border-color:var(--line)}
+.node.sel{border-color:var(--acc);background:var(--acc2);color:var(--acc);font-weight:600}
+.node .nm{flex:1;overflow-wrap:break-word;line-height:1.3}
+.tw{width:16px;color:var(--mute);flex:none;text-align:center}
+.badge{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--mute);background:var(--panel);white-space:nowrap;font-weight:500}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.crumb{background:var(--acc2);padding:9px 16px;font-size:13px;display:flex;flex-wrap:wrap;gap:4px}
+.crumb button{border:0;background:none;padding:0;color:var(--ink)}
+.crumb button:last-child{font-weight:700}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px 20px;padding:16px}
+.f label,.f .l{display:block;font-size:12px;color:var(--mute)}
+.f .v{font-weight:600;font-size:15px;word-break:break-word}
+.f .v.ok{color:var(--acc)}
+.f .v.no{color:var(--bad)}
+.inh{font-size:11px;color:var(--mute);font-weight:400}
+.hdr{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px 0}
+.btn{border:0;border-radius:6px;padding:8px 16px;min-height:40px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:var(--acc);color:#fff}
+.btn.g{background:var(--soft);border:1px solid var(--line)}
+.btn.t{background:none;color:var(--acc);padding:8px 6px}
+.sec{border-top:1px solid var(--line);padding:14px 16px}
+.sec h2{font-size:17px;margin:0;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.bar h2{flex:1 1 200px}
+.bar select{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--soft);min-height:40px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--soft);text-align:left;font-weight:600;color:var(--mute);padding:9px 10px}
+td{padding:9px 10px;border-bottom:1px solid var(--line)}
+tr.go{cursor:pointer}tr.go:hover td{background:var(--soft)}
+.pill{display:inline-block;border-radius:12px;padding:1px 10px;font-size:12px;font-weight:600;background:var(--acc2);color:var(--acc)}
+.pill.off{background:var(--soft);color:var(--mute)}
+.chip{display:inline-block;border-radius:12px;padding:1px 8px;font-size:12px;background:var(--soft);border:1px solid var(--line);margin:1px 2px}
+.chip.hi{border-color:var(--acc);color:var(--acc);font-weight:600}
+.ib{border:0;background:none;color:var(--acc);width:36px;height:36px;border-radius:6px}
+.ib:hover{background:var(--soft)}
+.note{display:flex;gap:8px;align-items:flex-start;border-radius:8px;padding:8px 10px;font-size:13px;background:var(--warnbg);color:var(--warn);margin:0 16px 14px}
+.note.i{background:var(--infobg);color:var(--info)}
+.sub-tabs{display:flex;gap:4px;padding:12px 16px 0}
+.sub-tabs button{border:1px solid var(--line);background:var(--soft);border-radius:6px;padding:6px 12px;font-size:12px;font-weight:600;min-height:36px}
+.sub-tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.empty{padding:40px 20px;text-align:center;color:var(--mute)}
+/* modal */
+.scrim{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:20}
+.modal{background:var(--panel);border-radius:12px;width:min(820px,100%);max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 60px rgb(0 0 0/.3)}
+.mh{display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
+.mh h2{flex:1;margin:0;font-size:18px;font-weight:600}
+.mb{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding:18px}
+.mb .full{grid-column:1/-1}
+.in{background:var(--soft);border-radius:6px 6px 0 0;border-bottom:1px solid var(--mute);padding:6px 10px 4px}
+.in:focus-within{border-color:var(--acc)}
+.in label{font-size:12px;color:var(--mute);display:block}
+.in label i{color:var(--bad);font-style:normal}
+.in input,.in select{width:100%;border:0;background:none;padding:2px 0 4px;font-size:16px;outline:none}
+.in input[readonly]{color:var(--mute)}
+.hint{font-size:12px;color:var(--mute);margin-top:4px}
+.hint.w{color:var(--warn)}
+.ms{border:1px solid var(--line);border-radius:8px;max-height:220px;overflow:auto;margin-top:6px;background:var(--panel)}
+.ms label{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:14px;color:var(--ink);cursor:pointer;min-height:40px}
+.ms label:hover{background:var(--soft)}
+.ms input{width:18px;height:18px;accent-color:var(--acc)}
+.tg{display:flex;align-items:center;gap:8px;min-height:44px}
+.tg input{width:40px;height:22px;accent-color:var(--acc)}
+.mf{display:flex;justify-content:flex-end;gap:8px;padding:14px 18px;border-top:1px solid var(--line)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:10px 18px;border-radius:8px;z-index:30;font-weight:600}
+/* board */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.kpi h3{margin:0;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kpi h3 span{flex:1}
+.src{font-size:12px;color:var(--mute)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:90px;border-bottom:1px solid var(--line);position:relative}
+.bars div{flex:1;background:var(--acc);border-radius:3px 3px 0 0;opacity:.85}
+.bars div.b{background:var(--info)}
+.tline{position:absolute;left:0;right:0;border-top:2px dashed var(--warn);z-index:1}
+.tline span{position:absolute;right:0;top:-22px;font-size:11px;color:var(--warn);font-weight:600;background:var(--panel);padding:0 4px;border-radius:4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;background:none;padding:5px 10px;font-size:12px;min-height:32px}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.mlist{font-size:13px;margin:0;padding:0;list-style:none}
+.mlist li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.mlist li.x{color:var(--mute);text-decoration:line-through}
+.mock{font-size:12px;color:var(--mute);margin:10px 0 0}
+@media(max-width:720px){nav.rail{display:none}main{padding:12px}.tree,.guide{max-width:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>OPC</div>
+  <div class="sp"></div>
+  <span class="clock" id="clock">09:31</span>
+  <div class="lang" role="group" aria-label="Language / Ngôn ngữ">
+    <button data-act="lang" data-v="en" id="lang-en">EN</button>
+    <button data-act="lang" data-v="vi" id="lang-vi">VI</button>
+  </div>
+  <div class="who" aria-hidden="true">A</div>
+</header>
+<div class="shell">
+  <nav class="rail" aria-label="Modules">
+    <button data-act="view" data-v="md" id="nav-md"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg></button>
+    <button data-act="view" data-v="board" id="nav-board"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 16v-5M12 16V8M16 16v-3"/></svg></button>
+  </nav>
+  <main id="app"><p>Loading…</p></main>
+</div>
+<div id="modal"></div>
+<div id="toast"></div>
+
+<script>
+{
+const T={
+en:{md:'Master Data',board:'SFM Board (preview)',last:'Last Update',tabs:['HIERARCHY','HR HIERARCHY','DOWNTIME','ERROR CODES','MAPPING TAG','AQDEF'],
+flow:'Admin flow',guide:'Guide',search:'Search for keyword...',allst:'All status',addnew:'ADD NEW',edit:'Edit',del:'Delete',close:'Close',save:'Save',
+rpKey:'Reporting Plant Key',rpShort:'Reporting Plant Short Name',rpLong:'Reporting Plant Long Name',map:'[Mapping] Short Name',kpiIn:'Shopfloor KPI Input',backlog:'Backlog Target Type',act:'Active Status',
+ACTIVE:'ACTIVE',INACTIVE:'INACTIVE',segKey:'Segment Key',segName:'Segment Name',prod:'Production/Non-Production',pvSrc:'Production Volume Data Source',deliv:'Delivery Reliability Default',
+inh:'inherited from',listSeg:'List of Segment (Production)',listSub:'List of Sub Segments',listLines:'List of Production Lines',listWC:'List of Work Centers',listM:'List of Machines',
+subKey:'Sub-Segment Key',subName:'Sub-Segment Name',cc:'KPI - Customer Complaint Data Source',shared:'SHARED DEFAULT SETTINGS',cause:'Cause Settings',pic:'PIC Management',
+lineKey:'Line Key',lineName:'Line Name',pc:'PC Number',shift:'Shift Time Preset',cost:'Cost Center',cams:'Cameras',status:'Status',
+wcInfo:'WORKCENTER INFORMATION',machines:'MACHINES',wcM:'Work Center M Code',wcP:'Work Center P Code',wcName:'Work Center Name',repType:'Reporting Type',twoHr:'2-Hour Report Type',pvBoard:'PV Board',andon:'Andon Light',tooling:'Default Tooling Status',
+mKey:'Machine Key',mName:'Machine Name',mShort:'Machine Short Name',device:'Device ID',wcCode:'Work Center Code',still:'Still-Alive Threshold [min]',mes:'MES Connectivity Type',conn:'Connectivity Type',addCfg:'Additional Configurations',dummy:'Dummy?',needDummy:'Need a Dummy Module?',
+tEditRP:'Edit Reporting Plant',tEditSeg:'Edit Item',tEditSub:'Edit Sub Segment',tEditWC:'Edit Work Center',tMachine:'Machine Details',tUpload:'Upload Near-Miss actuals',
+selected:'Selected {n} item(s)',noMap:'No [Mapping] Short Name: the related SFM chart will not be shown.',sapbw:'SAP BW is listed but not currently supported. Do not select it unless the Product Owner confirms support.',
+pvHint:'Default: PV Board of the Work Center’s Subsegment. Choose one if the Subsegment has several.',bkInh:'Read-only here. Set once at Reporting Plant level.',saved:'Saved',
+pick:'Select a node in the tree to view its details.',children:'Children',seg:'Segment',sub:'Sub Segment',
+bSel:'Segment shown on board',bAcc:'Accidents / Near-Miss',bUpload:'Upload',bInput:'Input method',bBack:'Backlog',bTarget:'Target',bDel:'Delivery',bPV:'Production Volume · OEE · Scrap/Reworks',bIncl:'Machines with Output Segment tag (included)',bExcl:'Not tagged (excluded)',bCC:'Customer Complaints',bSrc:'Source',
+bNoUpload:'PCS Input: Near-Miss is entered by creating a PCS. No upload control.',dl:'Download template',file:'Excel file',upl:'Upload',
+upRes:'Processed {n} rows. Existing date/organization rows were updated (upsert), not duplicated. Review the chart for the expected date and board values.',
+role:'Upload role: Data Master',mockNote:'Sample data for the mockup.',actual:'Actual'},
+vi:{md:'Dữ liệu gốc',board:'SFM Board (xem trước)',last:'Cập nhật lần cuối',tabs:['CÂY PHÂN CẤP','PHÂN CẤP HR','DỪNG MÁY','MÃ LỖI','GẮN THẺ MAPPING','AQDEF'],
+flow:'Luồng cấu hình',guide:'Hướng dẫn',search:'Tìm theo từ khoá...',allst:'Tất cả trạng thái',addnew:'THÊM MỚI',edit:'Sửa',del:'Xoá',close:'Đóng',save:'Lưu',
+rpKey:'Mã Reporting Plant',rpShort:'Tên ngắn Reporting Plant',rpLong:'Tên đầy đủ Reporting Plant',map:'[Mapping] Tên ngắn (HR)',kpiIn:'Phương thức nhập KPI xưởng',backlog:'Loại mục tiêu Backlog',act:'Trạng thái',
+ACTIVE:'ĐANG HOẠT ĐỘNG',INACTIVE:'NGỪNG',segKey:'Mã Segment',segName:'Tên Segment',prod:'Sản xuất / Không sản xuất',pvSrc:'Nguồn dữ liệu Sản lượng',deliv:'Biểu đồ giao hàng mặc định',
+inh:'kế thừa từ',listSeg:'Danh sách Segment (Sản xuất)',listSub:'Danh sách Sub Segment',listLines:'Danh sách Production Line',listWC:'Danh sách Work Center',listM:'Danh sách máy',
+subKey:'Mã Sub Segment',subName:'Tên Sub Segment',cc:'Nguồn dữ liệu KPI Khiếu nại khách hàng',shared:'CÀI ĐẶT MẶC ĐỊNH DÙNG CHUNG',cause:'Cài đặt nguyên nhân',pic:'Quản lý người phụ trách (PIC)',
+lineKey:'Mã Line',lineName:'Tên Line',pc:'Số PC',shift:'Mẫu ca làm việc',cost:'Trung tâm chi phí',cams:'Camera',status:'Trạng thái',
+wcInfo:'THÔNG TIN WORK CENTER',machines:'MÁY',wcM:'Mã M Work Center',wcP:'Mã P Work Center',wcName:'Tên Work Center',repType:'Loại báo cáo',twoHr:'Loại báo cáo 2 giờ',pvBoard:'PV Board',andon:'Đèn Andon',tooling:'Trạng thái dụng cụ mặc định',
+mKey:'Mã máy',mName:'Tên máy',mShort:'Tên ngắn máy',device:'Mã thiết bị',wcCode:'Mã Work Center',still:'Ngưỡng Still-Alive [phút]',mes:'Kiểu kết nối MES',conn:'Kiểu kết nối',addCfg:'Cấu hình bổ sung',dummy:'Máy giả lập?',needDummy:'Cần module giả lập?',
+tEditRP:'Sửa Reporting Plant',tEditSeg:'Sửa Segment',tEditSub:'Sửa Sub Segment',tEditWC:'Sửa Work Center',tMachine:'Chi tiết máy',tUpload:'Tải lên số liệu Near-Miss',
+selected:'Đã chọn {n} mục',noMap:'Chưa có [Mapping] Tên ngắn: biểu đồ SFM liên quan sẽ không hiển thị.',sapbw:'SAP BW có trong danh sách nhưng hiện chưa được hỗ trợ. Chỉ chọn khi Product Owner xác nhận.',
+pvHint:'Mặc định: PV Board của Subsegment chứa Work Center. Chọn một board nếu Subsegment có nhiều board.',bkInh:'Chỉ đọc ở cấp này. Thiết lập một lần ở cấp Reporting Plant.',saved:'Đã lưu',
+pick:'Chọn một nút trên cây để xem chi tiết.',children:'Cấp con',seg:'Segment',sub:'Sub Segment',
+bSel:'Segment hiển thị trên board',bAcc:'Tai nạn / Near-Miss',bUpload:'Tải lên',bInput:'Phương thức nhập',bBack:'Backlog',bTarget:'Mục tiêu',bDel:'Giao hàng',bPV:'Sản lượng · OEE · Phế phẩm/Làm lại',bIncl:'Máy có thẻ Output Segment (được tính)',bExcl:'Không gắn thẻ (bị loại)',bCC:'Khiếu nại khách hàng',bSrc:'Nguồn',
+bNoUpload:'PCS Input: Near-Miss được nhập bằng cách tạo PCS. Không có nút tải lên.',dl:'Tải template',file:'Tệp Excel',upl:'Tải lên',
+upRes:'Đã xử lý {n} dòng. Dòng trùng ngày/tổ chức được cập nhật (upsert), không bị nhân đôi. Hãy kiểm tra biểu đồ theo ngày và board mong đợi.',
+role:'Vai trò được tải lên: Data Master',mockNote:'Dữ liệu mẫu cho mockup.',actual:'Thực tế'}};
+
+const HR=['WI/SW1-P','WI/SW2-P1','WI/SW1-P03','WI/SW1-P04','WI/SW1-P06','WI/SW1-P07','WI/SW1-P031','WI/SW1-P032','WI/CSW-C','WI/CSW-CCS','WI/CSW-CF','WI/CSW-CY'];
+const TAGS=['Output Machine','Output Segment','Measured Machine','Line Bottleneck','Work Center Bottleneck','2-Hour Report Machine'];
+const BADGE={region:'Region',plant:'Plant',rp:'Report Plant',seg:'Segment',sub:'Sub Segment',line:'Product Line',wc:'Work Center'};
+
+const seed=()=>({lang:'en',view:'md',sel:'sw1',guide:true,wcTab:'info',boardSeg:'p03',delivView:null,open:['eu','sw','sw1'],
+nodes:{
+ap:{type:'region',name:'Asia Pacific'},
+eu:{type:'region',name:'Europe'},
+sw:{type:'plant',name:'SW',parent:'eu'},
+sw1:{type:'rp',name:'SW1',parent:'sw',key:'1518',long:'SW1 / Plant Schweinfurt 1',map:'WI/SW1-P',kpiIn:'PCS Input',backlog:'Target CCD',active:true},
+sw2:{type:'rp',name:'SW2',parent:'sw',key:'1520',long:'SW2 / Plant Schweinfurt 2',map:'WI/SW2-P1',kpiIn:'Excel Upload',backlog:'Target CRD',active:true},
+p03:{type:'seg',name:'Fahrwerksaktuatoren (P03)',parent:'sw1',key:'3',prod:'Production',map:'WI/SW1-P03',pvSrc:'2-Hour Report',deliv:'Delivery Reliability',active:true},
+p06:{type:'seg',name:'Hochgenauigkeitslager (P06)',parent:'sw1',key:'6',prod:'Production',map:'',pvSrc:'2-Hour Report',deliv:'Delivery Reliability',active:true},
+p04:{type:'seg',name:'Kugellager (P04)',parent:'sw1',key:'4',prod:'Production',map:'WI/SW1-P04',pvSrc:'2-Hour Report',deliv:'Delivery Reliability',active:true},
+p07:{type:'seg',name:'Linearkugellager (P07)',parent:'sw1',key:'7',prod:'Production',map:'WI/SW1-P07',pvSrc:'2-Hour Report',deliv:'Special Freights',active:true},
+p09:{type:'seg',name:'Nguyen test',parent:'sw1',key:'9',prod:'Non-Production',map:'',pvSrc:'2-Hour Report',deliv:'Delivery Reliability',active:true},
+p031:{type:'sub',name:'Fahrwerksaktuatoren (P031)',parent:'p03',key:'1',maps:['WI/SW1-P031'],cc:'Default',active:true},
+p032:{type:'sub',name:'Fahrwerksaktuatoren (P032)',parent:'p03',key:'2',maps:['WI/SW1-P031','WI/SW1-P032'],cc:'Manual',active:true},
+l1:{type:'line',name:'BMW AP240 bis AP321',parent:'p031',key:'85070843',pc:'PC-07',shift:'2 hour timeframe 6-14-22',cost:'4711',cams:'2',active:true},
+l2:{type:'line',name:'PAG AP190 bis AP320',parent:'p031',key:'85070844',pc:'',shift:'2 hour timeframe 6-14-22',cost:'4712',cams:'',active:true},
+wc1:{type:'wc',name:'BMW AP240 bis AP321',parent:'l1',key:'85066294',pcode:'85066294',repType:'Online Report',twoHr:'MES Based',tooling:'Not Start',pv:'WI/SW1-P031',andon:false,active:true},
+wc2:{type:'wc',name:'PAG AP190 bis AP320',parent:'l2',key:'85066301',pcode:'85066301',repType:'Online Report',twoHr:'MES Based',tooling:'Not Start',pv:'WI/SW1-P031',andon:false,active:true}},
+machines:[
+{id:'m1',wc:'wc1',key:'12386745',name:'Lasermodul',short:'HEL',device:'12386745',still:'2',mes:'MES Automatically (Availability and Part Count)',tags:['Output Machine','Output Segment','Line Bottleneck','Work Center Bottleneck','2-Hour Report Machine'],active:true},
+{id:'m2',wc:'wc1',key:'12386746',name:'Montagestation',short:'MON',device:'12386746',still:'2',mes:'MES Automatically (Availability and Part Count)',tags:['2-Hour Report Machine'],active:true},
+{id:'m3',wc:'wc1',key:'12386747',name:'Prüfstand',short:'PRF',device:'12386747',still:'5',mes:'MES Automatically (Availability and Part Count)',tags:['Output Machine','Output Segment','Measured Machine','2-Hour Report Machine'],active:true},
+{id:'m4',wc:'wc2',key:'12386750',name:'Pressmodul',short:'PRE',device:'12386750',still:'2',mes:'MES Automatically (Availability and Part Count)',tags:['Output Segment','2-Hour Report Machine'],active:true}]});
+
+let S=seed(),modal=null,upDone=0,toastT;
+const hot=window.claude?.hot;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=k=>T[S.lang][k]??k;
+const N=id=>S.nodes[id];
+const kids=id=>Object.keys(S.nodes).filter(k=>S.nodes[k].parent===id);
+const roots=()=>Object.keys(S.nodes).filter(k=>!S.nodes[k].parent);
+const path=id=>{const a=[];while(id){a.unshift(id);id=N(id).parent}return a};
+const up=(id,type)=>path(id).reverse().find(k=>N(k).type===type);
+const st=a=>`<span class="pill${a?'':' off'}">${t(a?'ACTIVE':'INACTIVE')}</span>`;
+const pen=(act,id)=>`<button class="ib" data-act="${act}" data-id="${id}" aria-label="${t('edit')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>`;
+const fld=(k,v,cls='',extra='')=>`<div class="f"><span class="l">${t(k)}</span><div class="v ${cls}">${v}${extra}</div></div>`;
+const save=()=>hot?.snapshot(()=>S);
+
+/* ---------- tree ---------- */
+function treeHTML(ids,depth){return ids.map(id=>{const n=N(id),k=kids(id),o=S.open.includes(id);
+return `<div style="margin-left:${depth?10:0}px"><button class="node${S.sel===id&&S.view==='md'?' sel':''}" data-act="node" data-id="${id}" aria-expanded="${k.length?o:''}">
+<span class="tw">${k.length?(o?'▾':'▸'):''}</span><span class="nm">${esc(n.name)}</span><span class="badge">${BADGE[n.type]}</span></button>${k.length&&o?treeHTML(k,depth+1):''}</div>`}).join('')}
+
+/* ---------- details ---------- */
+function crumb(id){return `<div class="crumb">${path(id).map((p,i)=>`${i?'<span aria-hidden="true">›</span>':''}<button data-act="node" data-id="${p}">${esc(N(p).name)}</button>`).join('')}</div>`}
+function table(cols,rows){return `<div class="scroll"><table class="stack"><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.join('')||`<tr><td colspan="${cols.length}" class="small">—</td></tr>`}</tbody></table></div>`}
+function listBar(title){return `<div class="bar"><h2>${title}</h2><div class="search" style="flex:1 1 180px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="ls-${S.sel}" placeholder="${t('search')}" aria-label="${t('search')}"></div><select aria-label="${t('allst')}"><option>${t('allst')}</option><option>ACTIVE</option><option>INACTIVE</option></select><button class="btn t">＋ ${t('addnew')}</button></div>`}
+const mapVal=v=>v?esc(v):`<span class="no">—</span>`;
+const noMapNote=v=>v?'':`<div class="note">⚠ ${t('noMap')}</div>`;
+
+function detail(){const id=S.sel,n=N(id);
+if(n.type==='rp'){
+ const segs=kids(id).map(k=>{const s=N(k);return `<tr class="go" data-act="node" data-id="${k}"><td>${esc(s.key)}</td><td>${esc(s.name)}</td><td>${mapVal(s.map)}</td><td>${st(s.active)}</td><td>${pen('editSeg',k)}</td></tr>`});
+ return `<div class="card">${crumb(id)}<div class="hdr"><button class="btn p" data-act="editRP" data-id="${id}">✎ ${t('edit')}</button></div>
+ <div class="fields">${fld('rpKey',esc(n.key))+fld('rpShort',esc(n.name))+fld('rpLong',esc(n.long))+fld('map',mapVal(n.map))+fld('kpiIn',esc(n.kpiIn))+fld('backlog',esc(n.backlog))+fld('act',t(n.active?'ACTIVE':'INACTIVE'),n.active?'ok':'')}</div>${noMapNote(n.map)}
+ <div class="sec">${listBar(t('listSeg'))}${table([t('segKey'),t('segName'),t('map'),t('status'),''],segs)}</div></div>`}
+if(n.type==='seg'){const rp=N(n.parent);
+ const subs=kids(id).map(k=>{const s=N(k);return `<tr class="go" data-act="node" data-id="${k}"><td>${esc(s.key)}</td><td>${esc(s.name)}</td><td>${s.maps.map(m=>`<span class="chip">${esc(m)}</span>`).join('')}</td><td>${st(s.active)}</td><td>${pen('editSub',k)}</td></tr>`});
+ return `<div class="card">${crumb(id)}<div class="hdr"><button class="btn p" data-act="editSeg" data-id="${id}">✎ ${t('edit')}</button></div>
+ <div class="fields">${fld('segKey',esc(n.key))+fld('segName',esc(n.name))+fld('prod',esc(n.prod))+fld('act',t(n.active?'ACTIVE':'INACTIVE'),n.active?'ok':'')+fld('map',mapVal(n.map))+fld('pvSrc',esc(n.pvSrc))+fld('deliv',esc(n.deliv))+fld('backlog',esc(rp.backlog),'',` <span class="inh">(${t('inh')} ${esc(rp.name)})</span>`)}</div>${noMapNote(n.map)}
+ <div class="sec">${listBar(t('listSub'))}${table([t('subKey'),t('subName'),t('map'),t('status'),''],subs)}</div></div>`}
+if(n.type==='sub'){const rp=N(up(id,'rp'));
+ const lines=kids(id).map(k=>{const l=N(k);return `<tr class="go" data-act="node" data-id="${k}"><td>${esc(l.key)}</td><td>${esc(l.name)}</td><td>${esc(l.pc)}</td><td>${esc(l.shift)}</td><td>${esc(l.cost)}</td><td>${esc(l.cams)}</td><td>${st(l.active)}</td></tr>`});
+ return `<div class="card">${crumb(id)}<div class="hdr"><button class="btn p" data-act="editSub" data-id="${id}">✎ ${t('edit')}</button></div>
+ <div class="fields">${fld('subKey',esc(n.key))+fld('subName',esc(n.name))+fld('map',n.maps.length?n.maps.map(m=>`<span class="chip">${esc(m)}</span>`).join(''):mapVal(''))+fld('act',t(n.active?'ACTIVE':'INACTIVE'),n.active?'ok':'')+fld('cc',esc(n.cc))+fld('backlog',esc(rp.backlog),'',` <span class="inh">(${t('inh')} ${esc(rp.name)})</span>`)}</div>${noMapNote(n.maps.length)}
+ <div class="sec"><div class="small" style="font-weight:600;margin-bottom:8px">${t('shared')} ⓘ</div><div class="fields" style="padding:0">${fld('cause','Default ↗')+fld('pic','↗')}</div></div>
+ <div class="sec">${listBar(t('listLines'))}${table(['',t('lineKey'),t('lineName'),t('pc'),t('shift'),t('cost'),t('cams'),t('status')].slice(1),lines)}</div></div>`}
+if(n.type==='line'){
+ const wcs=kids(id).map(k=>{const w=N(k);return `<tr class="go" data-act="node" data-id="${k}"><td>${esc(w.key)}</td><td>${esc(w.name)}</td><td>${esc(w.pv)}</td><td>${st(w.active)}</td></tr>`});
+ return `<div class="card">${crumb(id)}<div class="fields">${fld('lineKey',esc(n.key))+fld('lineName',esc(n.name))+fld('shift',esc(n.shift))+fld('cost',esc(n.cost))+fld('act',t(n.active?'ACTIVE':'INACTIVE'),n.active?'ok':'')}</div>
+ <div class="sec">${listBar(t('listWC'))}${table([t('wcM'),t('wcName'),t('pvBoard'),t('status')],wcs)}</div></div>`}
+if(n.type==='wc'){
+ const ms=S.machines.filter(m=>m.wc===id).map(m=>`<tr><td>${esc(m.key)}</td><td>${esc(m.name)}</td><td>${esc(m.short)}</td><td>${m.tags.map(g=>`<span class="chip${g==='Output Segment'?' hi':''}">${esc(g)}</span>`).join('')}</td><td>${st(m.active)}</td><td>${pen('machine',m.id)}</td></tr>`);
+ const tabs=`<div class="sub-tabs" role="tablist"><button role="tab" aria-selected="${S.wcTab==='info'}" data-act="wcTab" data-v="info">${t('wcInfo')}</button><button role="tab" aria-selected="${S.wcTab==='m'}" data-act="wcTab" data-v="m">${t('machines')}</button></div>`;
+ const body=S.wcTab==='info'
+ ?`<div class="fields">${fld('wcM',esc(n.key))+fld('wcP',esc(n.pcode))+fld('wcName',esc(n.name))+fld('act',t(n.active?'ACTIVE':'INACTIVE'),n.active?'ok':'')+fld('repType',esc(n.repType))+fld('twoHr',esc(n.twoHr))+fld('pvBoard',esc(n.pv))+fld('andon',n.andon?'ENABLED':'DISABLED')}</div>`
+ :`<div class="sec" style="border:0">${listBar(t('listM'))}${table([t('mKey'),t('mName'),t('mShort'),t('addCfg'),t('status'),''],ms)}</div>`;
+ return `<div class="card">${crumb(id)}<div class="hdr"><button class="btn p" data-act="editWC" data-id="${id}">✎ ${t('edit')}</button><button class="btn g">🗑 ${t('del')}</button></div>${tabs}${body}</div>`}
+const k=kids(id);
+return `<div class="card">${crumb(id)}<div class="empty">${t('pick')}</div>${k.length?`<div class="sec">${table([t('children'),''],k.map(c=>`<tr class="go" data-act="node" data-id="${c}"><td>${esc(N(c).name)}</td><td><span class="badge">${BADGE[N(c).type]}</span></td></tr>`))}</div>`:''}</div>`}
+
+/* ---------- guide (Vietnamese) ---------- */
+function guide(){const n=N(S.sel);let h='',b='',c='';
+if(S.view==='board'){h='SFM Board (xem trước)';b=`<p>Màn hình minh hoạ <b>hiệu ứng của cấu hình Admin</b> lên board người dùng. Đây không phải màn hình trong tài liệu Admin; chi tiết người dùng nằm ở End-user Manual (Section 6).</p><ul><li>Near-Miss: nút Upload chỉ hiện khi Reporting Plant chọn <b>Excel Upload</b>.</li><li>Backlog: đường mục tiêu theo <b>Backlog Target Type</b>; Actual CCD và Actual CRD luôn hiển thị.</li><li>Giao hàng: theo <b>Delivery Reliability Default</b> của Segment.</li><li>Sản lượng: chỉ cộng máy thuộc Segment có thẻ <b>Output Segment</b>.</li><li>Khiếu nại KH: một trường điều khiển cả CC0 (AF) và IC0 (IAF).</li></ul>`}
+else if(n.type==='rp'){h='Reporting Plant (mục 4)';b=`<ol><li>Bấm <b>Edit</b> để mở hộp thoại <b>Edit Reporting Plant</b>.</li><li><b>[Mapping] Short Name</b>: chọn tên ngắn khớp HR Hierarchy / Organization Chart. Bắt buộc để biểu đồ hiển thị.</li><li><b>Shopfloor KPI Input</b>: PCS Input (tạo PCS) hoặc Excel Upload (hiện nút tải Near-Miss, vai trò Data Master).</li><li><b>Backlog Target Type</b>: Target CCD (mặc định) hoặc Target CRD. Mọi Segment/Subsegment con kế thừa, chỉ đọc.</li></ol>`;c=`<b>CHECK:</b> Reporting Plant Key <b>${esc(n.key)}</b> phải khớp khoá SAP, là phần đầu của <code>Hauptsegment</code>.`}
+else if(n.type==='seg'){const rp=N(n.parent);h='Segment (mục 5)';b=`<ol><li>Bấm <b>Edit</b> để mở <b>Edit Item</b>.</li><li><b>[Mapping] Short Name</b>: chọn phòng ban khớp Org Chart (mục 5.1).</li><li><b>Production Volume Data Source</b>: 2-Hour Report (mặc định, được hỗ trợ). SAP BW chưa hỗ trợ (5.2). Ảnh hưởng Sản lượng, OEE, Phế phẩm/Làm lại.</li><li><b>Delivery Reliability Default</b>: Delivery Reliability ẩn Special Freights; Special Freights vẫn cho xem Delivery Reliability tuỳ chọn (5.3).</li></ol>`;c=`<b>CHECK:</b> Segment Key <b>${esc(n.key)}</b> là phần thứ hai của <code>Hauptsegment</code> → <code>${esc(rp.key)}/${esc(n.key)}</code> trên báo cáo SAP.`}
+else if(n.type==='sub'){h='PV / Subsegment (mục 6)';b=`<ol><li>Bấm <b>Edit</b> để mở <b>Edit Sub Segment</b>.</li><li>Rà các PV board gắn với Subsegment; chỉ chọn board đã được duyệt. Quan hệ nhiều-nhiều: một PV nhiều Subsegment và ngược lại.</li><li>Mapping này quyết định Subsegment nào hiện trên PV board và cách cộng KPI.</li><li><b>KPI - Customer Complaint Data Source</b>: Default = SAP BW; Manual = nhập tay trong OPC. Một trường cho cả CC0 (AF) và IC0 (IAF).</li></ol>`;c=`<b>CHECK:</b> Subsegment Key <b>${esc(n.key)}</b> phải khớp khoá SAP ở cột <code>Untersegment</code>, tách biệt với tên ngắn HR.`}
+else if(n.type==='wc'){h='Work Center (mục 7) và Máy (mục 8)';b=`<ol><li><b>Edit</b> → <b>Edit Work Center</b> → trường <b>PV Board</b>. Mặc định là PV Board của Subsegment chứa Work Center; nếu có nhiều board, chọn board chịu trách nhiệm.</li><li>Tab <b>MACHINES</b> → biểu tượng bút → <b>Machine Details</b>.</li><li>Trong <b>Additional Configurations</b> chọn thẻ <b>Output Segment</b> rồi Save. Chỉ máy có thẻ này được cộng vào biểu đồ Sản lượng cấp Segment (2-Hour Report).</li></ol>`;c=`<b>CONFIRM (còn mở):</b> PV Board mặc định có tự gán và tự đồng bộ khi đổi Subsegment không? Board nào là lựa chọn hợp lệ?`}
+else {h='Bắt đầu';b=`<p>Chọn <b>SW1</b> (Report Plant) trên cây, hoặc bấm các bước ở thanh <b>Luồng cấu hình</b> phía trên để đi lần lượt Reporting Plant → Segment → Subsegment → Work Center → Máy → SFM Board.</p><p>Trước khi sửa: đăng nhập tài khoản có quyền Master Data, thử ở Quality chứ không phải Production, đối chiếu giá trị với cấu hình đã duyệt.</p>`}
+return `<aside class="guide" aria-label="Ghi chú nghiệp vụ"><h3>ⓘ ${h}</h3>${b}${c?`<div class="chk">${c}</div>`:''}<p class="mock">Ghi chú theo SFM Admin Manual (bản nháp 2026-10-05).</p></aside>`}
+
+/* ---------- board preview ---------- */
+function board(){const segs=Object.keys(S.nodes).filter(k=>N(k).type==='seg');const sid=S.boardSeg,s=N(sid),rp=N(s.parent);
+const subs=kids(sid),wcs=Object.keys(S.nodes).filter(k=>N(k).type==='wc'&&up(k,'seg')===sid);
+const ms=S.machines.filter(m=>wcs.includes(m.wc));const inc=ms.filter(m=>m.tags.includes('Output Segment')),exc=ms.filter(m=>!m.tags.includes('Output Segment'));
+const vals=[62,70,55,80,74,66,90,58];
+const bars=(a,cl='')=>a.map(v=>`<div class="${cl}" style="height:${v}%"></div>`).join('');
+const dv=S.delivView&&s.deliv==='Special Freights'?S.delivView:s.deliv;
+const delivCtl=s.deliv==='Special Freights'?`<div class="seg" role="group"><button aria-pressed="${dv==='Special Freights'}" data-act="dv" data-v="Special Freights">Special Freights</button><button aria-pressed="${dv==='Delivery Reliability'}" data-act="dv" data-v="Delivery Reliability">Delivery Reliability</button></div>`:`<span class="chip">Delivery Reliability</span>`;
+const noChart=!s.map?`<div class="note" style="margin:0 0 14px">⚠ ${t('noMap')}</div>`:'';
+return `<div class="top"><h1>${t('board')}</h1><label class="small" for="bseg">${t('bSel')}</label><select id="bseg" data-act="bseg" style="border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--panel);min-height:40px">${segs.map(k=>`<option value="${k}"${k===sid?' selected':''}>${esc(N(N(k).parent).name)} › ${esc(N(k).name)}</option>`).join('')}</select></div>
+<div class="work"><div class="detail">${noChart}<div class="bgrid">
+<div class="kpi"><h3><span>${t('bAcc')}</span>${rp.kpiIn==='Excel Upload'?`<button class="btn g" data-act="upload">⇪ ${t('bUpload')}</button>`:''}</h3><div class="src">${t('bInput')}: <b>${esc(rp.kpiIn)}</b> (${esc(rp.name)})</div><div class="bars">${bars([10,0,20,0,0,30,10,0])}</div>${rp.kpiIn==='Excel Upload'?`<div class="src">${t('role')}</div>`:`<div class="src">${t('bNoUpload')}</div>`}</div>
+<div class="kpi"><h3><span>${t('bBack')}</span></h3><div class="src">${t('bTarget')}: <b>${esc(rp.backlog)}</b> · <span class="chip">${t('actual')} CCD</span><span class="chip">${t('actual')} CRD</span></div><div class="bars"><div class="tline" style="bottom:60%"><span>${esc(rp.backlog)}</span></div>${bars([48,52,70,44,58,66,50,62])}</div></div>
+<div class="kpi"><h3><span>${t('bDel')}</span>${delivCtl}</h3><div class="src">${t('deliv')}: <b>${esc(s.deliv)}</b></div><div class="bars">${bars(dv==='Special Freights'?[20,35,15,40,25,10,30,20]:[92,95,88,97,90,93,96,91],dv==='Special Freights'?'b':'')}</div><div class="src">${esc(dv)}</div></div>
+<div class="kpi"><h3><span>${t('bPV')}</span></h3><div class="src">${t('bSrc')}: <b>${esc(s.pvSrc)}</b>${s.pvSrc==='SAP BW'?` <span class="hint w">⚠ ${t('sapbw')}</span>`:''}</div>
+<div class="src">${t('bIncl')}</div><ul class="mlist">${inc.map(m=>`<li><span>${esc(m.name)}</span><span>${esc(N(m.wc).name)}</span></li>`).join('')||'<li>—</li>'}</ul>
+<div class="src">${t('bExcl')}</div><ul class="mlist">${exc.map(m=>`<li class="x"><span>${esc(m.name)}</span><span>${esc(N(m.wc).name)}</span></li>`).join('')||'<li>—</li>'}</ul></div>
+<div class="kpi"><h3><span>${t('bCC')} · CC0 (AF) · IC0 (IAF)</span></h3>${subs.map(k=>`<div class="src">${esc(N(k).name)}: <b>${esc(N(k).cc)}</b> → ${N(k).cc==='Default'?'SAP BW':(S.lang==='vi'?'Nhập tay trong OPC':'Manual input in OPC')}</div>`).join('')||'<div class="src">—</div>'}<div class="bars">${bars([30,45,20,10,50,25,35,15])}</div></div>
+</div><p class="mock">${t('mockNote')}</p></div>${S.guide?guide():''}</div>`}
+
+/* ---------- flow ---------- */
+const FLOW=[['sw1','Reporting Plant'],['p03','Segment'],['p031','PV / Subsegment'],['wc1','Work Center'],['m1','Machine'],['board','SFM Board']];
+function flow(){const cur=S.view==='board'?'board':(modal?.type==='machine'?'m1':S.sel);
+return `<div class="flow"><b>${t('flow')}:</b>${FLOW.map(([id,l],i)=>`${i?'<span class="arr" aria-hidden="true">→</span>':''}<button class="${cur===id?'on':''}" data-act="flow" data-v="${id}">${i+1}. ${l}</button>`).join('')}
+<label class="gt"><input type="checkbox" id="gt" data-act="guide" ${S.guide?'checked':''} style="width:18px;height:18px;accent-color:var(--acc)"> ${t('guide')}</label></div>`}
+
+function render(){document.documentElement.lang=S.lang;
+$('lang-en').setAttribute('aria-pressed',S.lang==='en');$('lang-vi').setAttribute('aria-pressed',S.lang==='vi');
+$('nav-md').setAttribute('aria-current',S.view==='md');$('nav-board').setAttribute('aria-current',S.view==='board');
+$('nav-md').setAttribute('aria-label',t('md'));$('nav-board').setAttribute('aria-label',t('board'));
+const app=$('app');
+if(S.view==='board'){app.innerHTML=flow()+board()}
+else app.innerHTML=`<div class="top"><h1>${t('md')}</h1><div class="sp"></div><span class="small">🕓 ${t('last')}: 18-12-2026</span></div>
+<div class="tabs" role="tablist">${t('tabs').map((x,i)=>`<button role="tab" aria-selected="${i===0}" data-act="tab" data-v="${i}">${x}</button>`).join('')}</div>${flow()}
+<div class="work"><div class="tree"><div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="tsearch" placeholder="${t('search')}" aria-label="${t('search')}"></div>${treeHTML(roots(),0)}</div>
+<div class="detail">${detail()}</div>${S.guide?guide():''}</div>`;
+renderModal();save();
+const h=S.view==='board'?'board':'n-'+S.sel;if(location.hash.slice(1)!==h)history.replaceState(null,'','#'+h)}
+
+/* ---------- modals ---------- */
+const sel=(id,label,opts,val,req=true,extra='')=>`<div class="in"><label for="${id}">${label}${req?' <i>*</i>':''}</label><select id="${id}" ${extra}>${opts.map(o=>`<option${o===val?' selected':''}>${esc(o)}</option>`).join('')}</select></div>`;
+const inp=(id,label,val,req=true,ro=false)=>`<div class="in"><label for="${id}">${label}${req?' <i>*</i>':''}</label><input id="${id}" value="${esc(val)}"${ro?' readonly':''}></div>`;
+const tog=(id,on,label='ACTIVE')=>`<label class="tg"><input type="checkbox" id="${id}" ${on?'checked':''}> ${label}</label>`;
+const shell=(title,body)=>`<div class="scrim" data-act="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mh"><h2 id="mt">${title}</h2><button class="ib" data-act="close" aria-label="${t('close')}" style="color:var(--mute)">✕</button></div>${body}<div class="mf"><button class="btn g" data-act="close">${t('close')}</button><button class="btn p" data-act="save">${t('save')}</button></div></div></div>`;
+function renderModal(){const m=$('modal');if(!modal){m.innerHTML='';return}
+const n=modal.id?N(modal.id):null;let h='';
+if(modal.type==='editRP')h=shell(t('tEditRP'),`<div class="mb">${inp('f-key',t('rpKey'),n.key)}${inp('f-short',t('rpShort'),n.name)}${inp('f-long',t('rpLong'),n.long)}
+${sel('f-map',t('map'),['',...HR],n.map,false)}${sel('f-kpi',t('kpiIn'),['PCS Input','Excel Upload'],n.kpiIn)}${sel('f-bk',t('backlog'),['Target CCD','Target CRD'],n.backlog)}<div class="full">${tog('f-act',n.active)}</div></div>`);
+if(modal.type==='editSeg')h=shell(t('tEditSeg'),`<div class="mb">${inp('f-key',t('segKey'),n.key)}${inp('f-name',t('segName'),n.name)}${sel('f-prod',t('prod'),['Production','Non-Production'],n.prod)}${sel('f-map',t('map'),['',...HR],n.map,false)}
+<div>${sel('f-pv',t('pvSrc'),['2-Hour Report','SAP BW'],n.pvSrc)}<div class="hint w" id="pvw" ${n.pvSrc==='SAP BW'?'':'hidden'}>⚠ ${t('sapbw')}</div></div>${sel('f-dl',t('deliv'),['Delivery Reliability','Special Freights'],n.deliv)}
+${inp('f-bk',t('backlog'),N(n.parent).backlog,false,true)}<div class="hint" style="align-self:center">🔒 ${t('bkInh')}</div><div class="full">${tog('f-act',n.active)}</div></div>`);
+if(modal.type==='editSub')h=shell(t('tEditSub'),`<div class="mb">${inp('f-key',t('subKey'),n.key)}${inp('f-name',t('subName'),n.name)}
+<div class="full"><div class="in"><label for="f-ms">${t('map')} · <span id="msn">${t('selected').replace('{n}',n.maps.length)}</span></label><input id="f-ms" placeholder="${t('search')}" aria-label="${t('search')}"></div><div class="ms" id="msl">${HR.map(o=>`<label><input type="checkbox" value="${esc(o)}" ${n.maps.includes(o)?'checked':''}> ${esc(o)}</label>`).join('')}</div></div>
+${sel('f-cc',t('cc'),['Default','Manual'],n.cc)}<div class="hint" style="align-self:center">Default = SAP BW · Manual = OPC · CC0 (AF) + IC0 (IAF)</div><div class="full">${tog('f-act',n.active)}</div></div>`);
+if(modal.type==='editWC'){const sub=N(up(modal.id,'sub'));const opts=[...new Set([...sub.maps,...HR])];
+h=shell(t('tEditWC'),`<div class="mb">${inp('f-key',t('wcM'),n.key)}${inp('f-name',t('wcName'),n.name)}${inp('f-p',t('wcP'),n.pcode)}${sel('f-2h',t('twoHr'),['MES Based','Manual'],n.twoHr)}${sel('f-rt',t('repType'),['Online Report','Offline Report'],n.repType,false)}${sel('f-tl',t('tooling'),['Not Start','Started'],n.tooling,false)}
+<div class="full">${sel('f-pvb',t('pvBoard'),opts,n.pv,false)}<div class="hint">${t('pvHint')} (${esc(sub.name)}: ${sub.maps.map(esc).join(', ')})</div></div>${tog('f-andon',n.andon,t('andon'))}${tog('f-act',n.active)}</div>`)}
+if(modal.type==='machine'){const m=S.machines.find(x=>x.id===modal.mid);
+h=shell(t('tMachine'),`<div class="mb"><div style="display:flex;flex-wrap:wrap;gap:10px">${tog('f-d1',false,t('dummy'))}${tog('f-d2',false,t('needDummy'))}</div>${inp('f-wc',t('wcCode'),N(m.wc).key)}${inp('f-key',t('mKey'),m.key)}
+${inp('f-name',t('mName'),m.name,false)}${inp('f-short',t('mShort'),m.short,false)}${inp('f-dev',t('device'),m.device)}${inp('f-still',t('still'),m.still)}${sel('f-mes',t('mes'),['MES Automatically (Availability and Part Count)','Manual'],m.mes)}${sel('f-conn',t('conn'),['','OPC UA','MQTT'],'',false)}
+<div class="full"><div class="in"><label>${t('addCfg')} · <span id="msn">${t('selected').replace('{n}',m.tags.length)}</span></label></div><div class="ms" id="msl">${TAGS.map(o=>`<label${o==='Output Segment'?' style="font-weight:700"':''}><input type="checkbox" value="${esc(o)}" ${m.tags.includes(o)?'checked':''}> ${esc(o)}</label>`).join('')}</div></div><div class="full">${tog('f-act',m.active)}</div></div>`)}
+if(modal.type==='upload'){h=`<div class="scrim" data-act="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mh"><h2 id="mt">${t('tUpload')}</h2><button class="ib" data-act="close" aria-label="${t('close')}" style="color:var(--mute)">✕</button></div>
+<div class="mb"><div class="full">${table(['Date','Organization Short Name','Near Miss'],['<tr><td>dd.MM.yyyy</td><td>Free text</td><td>Integer</td></tr>','<tr><td>17.12.2026</td><td>WI/SW1-P03</td><td>2</td></tr>'])}</div>
+<div><button class="btn g" data-act="tpl">⇩ ${t('dl')}</button></div><div class="in"><label for="f-file">${t('file')}</label><input type="file" id="f-file" accept=".xlsx,.xls"></div>
+${upDone?`<div class="full note i" style="margin:0">✓ ${t('upRes').replace('{n}',upDone)}</div>`:''}<div class="full small">${t('role')}</div></div>
+<div class="mf"><button class="btn g" data-act="close">${t('close')}</button><button class="btn p" data-act="doUpload">${t('upl')}</button></div></div></div>`}
+m.innerHTML=h;m.querySelector('input:not([readonly]),select')?.focus()}
+
+function doSave(){const v=id=>$(id)?.value,c=id=>$(id)?.checked,n=modal.id?N(modal.id):null;
+const checked=()=>[...document.querySelectorAll('#msl input:checked')].map(i=>i.value);
+if(modal.type==='editRP')Object.assign(n,{key:v('f-key'),name:v('f-short'),long:v('f-long'),map:v('f-map'),kpiIn:v('f-kpi'),backlog:v('f-bk'),active:c('f-act')});
+if(modal.type==='editSeg')Object.assign(n,{key:v('f-key'),name:v('f-name'),prod:v('f-prod'),map:v('f-map'),pvSrc:v('f-pv'),deliv:v('f-dl'),active:c('f-act')});
+if(modal.type==='editSub')Object.assign(n,{key:v('f-key'),name:v('f-name'),maps:checked(),cc:v('f-cc'),active:c('f-act')});
+if(modal.type==='editWC')Object.assign(n,{key:v('f-key'),name:v('f-name'),pcode:v('f-p'),twoHr:v('f-2h'),repType:v('f-rt'),tooling:v('f-tl'),pv:v('f-pvb'),andon:c('f-andon'),active:c('f-act')});
+if(modal.type==='machine')Object.assign(S.machines.find(x=>x.id===modal.mid),{key:v('f-key'),name:v('f-name'),short:v('f-short'),device:v('f-dev'),still:v('f-still'),mes:v('f-mes'),tags:checked(),active:c('f-act')});
+modal=null;S.delivView=null;render();toast(t('saved'))}
+function toast(s){$('toast').innerHTML=`<div class="toast" role="status">${esc(s)}</div>`;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').innerHTML='',1800)}
+function go(id){S.view='md';S.sel=id;path(id).forEach(p=>{if(!S.open.includes(p))S.open.push(p)})}
+
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,id=el.dataset.id,v=el.dataset.v;
+if(a==='scrim'){if(e.target===el){modal=null;renderModal()}return}
+if(a==='node'){if(e.target.closest('.ib'))return;if(S.sel===id&&S.view==='md'&&kids(id).length&&el.classList.contains('node')){S.open=S.open.includes(id)?S.open.filter(x=>x!==id):[...S.open,id]}else go(id);if(N(id).type==='wc')S.wcTab='info';render();return}
+if(a==='lang'){S.lang=v;render();return}
+if(a==='view'){S.view=v;render();return}
+if(a==='tab'){if(v!=='0')toast(S.lang==='vi'?'Ngoài phạm vi tài liệu SFM Admin':'Out of scope for the SFM Admin manual');return}
+if(a==='wcTab'){S.wcTab=v;render();return}
+if(a==='guide'){S.guide=el.checked;render();return}
+if(a==='flow'){modal=null;if(v==='board'){S.view='board';S.boardSeg='p03'}else if(v==='m1'){go('wc1');S.wcTab='m';modal={type:'machine',mid:'m1'}}else{go(v);if(v==='wc1')S.wcTab='info'}render();return}
+if(['editRP','editSeg','editSub','editWC'].includes(a)){modal={type:a,id};renderModal();return}
+if(a==='machine'){modal={type:'machine',mid:id};renderModal();return}
+if(a==='close'){modal=null;upDone=0;renderModal();return}
+if(a==='save'){doSave();return}
+if(a==='dv'){S.delivView=v;render();return}
+if(a==='upload'){modal={type:'upload'};upDone=0;renderModal();return}
+if(a==='tpl'){toast(S.lang==='vi'?'Template: Date | Organization Short Name | Near Miss':'Template: Date | Organization Short Name | Near Miss');return}
+if(a==='doUpload'){upDone=$('f-file').files.length?12:0;if(!upDone){toast(S.lang==='vi'?'Hãy chọn tệp Excel':'Choose an Excel file');return}renderModal();return}
+});
+document.addEventListener('change',e=>{const x=e.target;
+if(x.id==='bseg'){S.boardSeg=x.value;S.delivView=null;render()}
+if(x.id==='f-pv')$('pvw').hidden=x.value!=='SAP BW';
+if(x.closest('#msl'))$('msn').textContent=t('selected').replace('{n}',document.querySelectorAll('#msl input:checked').length)});
+document.addEventListener('input',e=>{const x=e.target,q=x.value.toLowerCase();
+if(x.id==='f-ms')document.querySelectorAll('#msl label').forEach(l=>l.hidden=!l.textContent.toLowerCase().includes(q));
+if(x.id==='tsearch'){document.querySelectorAll('.tree .node').forEach(b=>{b.parentElement.style.display=!q||b.parentElement.textContent.toLowerCase().includes(q)?'':'none'})}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal){modal=null;renderModal()}});
+function fromHash(){const h=location.hash.slice(1);if(h==='board')S.view='board';else if(h.startsWith('n-')&&S.nodes[h.slice(2)])go(h.slice(2))}
+addEventListener('hashchange',()=>{fromHash();render()});
+const tick=()=>{const d=new Date();$('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};tick();setInterval(tick,30000);
+const start=d=>{if(d&&d.nodes)S=d;fromHash();render()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
